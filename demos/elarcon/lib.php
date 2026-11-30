@@ -203,6 +203,11 @@ function es_admin(): bool { return !empty($_SESSION['admin']); }
 
 function head(string $title, string $base = '', string $extra = ''): void {
     $t = e($title);
+    // Solo la portada limpia es indexable; fichas, filtros y admin son contenido de demo sin valor propio.
+    $esPortada = basename((string)($_SERVER['SCRIPT_NAME'] ?? '')) === 'index.php' && empty($_GET);
+    $robots = $esPortada
+        ? '<link rel="canonical" href="https://gustavobentancor.com/demos/elarcon/">'
+        : '<meta name="robots" content="noindex,follow">';
     echo <<<HTML
 <!doctype html>
 <html lang="es">
@@ -211,6 +216,7 @@ function head(string $title, string $base = '', string $extra = ''): void {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{$t}</title>
 <meta name="description" content="El Arcón: librería online. Demo de Gsoft Studio (PHP 8 + SQLite).">
+{$robots}
 <link rel="stylesheet" href="{$base}assets/style.css">
 {$extra}
 </head>
