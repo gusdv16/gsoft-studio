@@ -1,3 +1,13 @@
 # Envia Content-Type con charset para que crawlers/proxies no lean el HTML como Latin-1.
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .html .xml .svg .js .css
+
+# Version Markdown y llms.txt para agentes (RFC 8288)
+AddType text/markdown .md
+AddCharset UTF-8 .md
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header append Vary Accept
+  </Files>
+</IfModule>
