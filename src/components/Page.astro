@@ -5,6 +5,7 @@ import { brand, gen, tagIcon } from '../icons.js';
 import { allItems } from '../lib/projects.js';
 import ChatWidget from './ChatWidget.astro';
 import evalTexts from '../i18n/eval.js';
+import { infoHref, infoLabels } from '../i18n/info.js';
 import eps1 from '../assets/proyectos/easy-pdf-inicio.png';
 import eps2 from '../assets/proyectos/easy-pdf-lector.jpg';
 import moova from '../assets/proyectos/moova-popup.png';
@@ -51,12 +52,17 @@ const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'ProfessionalService',
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': `${CANON}/#org`,
       name: t.brand,
       url: `${CANON}/`,
       description: t.meta.description,
       image: `${CANON}/og.png`,
+      logo: `${CANON}/og.png`,
+      email: atob(t.emailEnc),
+      address: { '@type': 'PostalAddress', addressLocality: 'Montevideo', addressCountry: 'UY' },
+      areaServed: { '@type': 'Country', name: 'Uruguay' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: atob(t.emailEnc), url: `${CANON}${infoHref('', t.lang, 'contact')}`, availableLanguage: ['es', 'en'] },
       founder: { '@id': `${CANON}/#person` },
       sameAs: [t.github, t.linkedin],
       hasOfferCatalog: {
@@ -150,6 +156,7 @@ const icons = {
   <meta name="twitter:description" content={t.meta.description}>
   <meta name="twitter:image" content={`${CANON}/og.png`}>
   <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="alternate" type="text/markdown" href={`${base}${path}index.md`}>
   <link rel="sitemap" type="application/xml" href={`${base}/sitemap.xml`}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`}>
@@ -520,13 +527,13 @@ const icons = {
           <h2>{t.contact.title}</h2>
           <p class="sub">{t.contact.text}</p>
           <p class="ev-mini">{ev.cta.title} <a href={evalHref}>{ev.cta.btn} →</a></p>
-          <form class="cform" data-form novalidate action={ENDPOINT} method="post" data-endpoint={ENDPOINT} data-lang={t.lang} data-sitekey={SITEKEY} data-msg={JSON.stringify(t.contact.form)}>
-            <label>{t.contact.form.name}<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
-            <label>{t.contact.form.email}<input name="email" type="email" autocomplete="email" maxlength="150" inputmode="email"></label>
-            <label>{t.contact.form.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel"></label>
+          <form class="cform" toolname="contact_gustavo" tooldescription={isEn ? 'Send a message to Gustavo Bentancor about a web project. Needs a name, a message and an email or phone.' : 'Enviar un mensaje a Gustavo Bentancor sobre un proyecto web. Requiere nombre, mensaje y email o teléfono.'} data-form novalidate action={ENDPOINT} method="post" data-endpoint={ENDPOINT} data-lang={t.lang} data-sitekey={SITEKEY} data-msg={JSON.stringify(t.contact.form)}>
+            <label>{t.contact.form.name}<input name="name" toolparamdescription="Name of the person writing" type="text" autocomplete="name" required maxlength="100"></label>
+            <label>{t.contact.form.email}<input name="email" toolparamdescription="Reply email address" type="email" autocomplete="email" maxlength="150" inputmode="email"></label>
+            <label>{t.contact.form.phone}<input name="phone" toolparamdescription="Phone or WhatsApp number (optional if email is given)" type="tel" autocomplete="tel" maxlength="40" inputmode="tel"></label>
             <p class="fhint">{t.contact.form.hint}</p>
-            <label>{t.contact.form.message}<textarea name="message" rows="5" required minlength="10" maxlength="3000"></textarea></label>
-            <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>{t.contact.form.message}<textarea name="message" toolparamdescription="What the person needs, at least 10 characters" rows="5" required minlength="10" maxlength="3000"></textarea></label>
+            <input class="hp" name="website" toolparamdescription="Anti-spam field: always leave empty" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div data-ts></div>
             <button class="btn btn-p" type="submit">{t.contact.form.send}</button>
             <p class="fstat" role="status" aria-live="polite" data-status></p>
@@ -545,7 +552,7 @@ const icons = {
   <footer>
     <div class="wrap">
       <span>{t.footer}</span>
-      <span class="flinks"><a href={t.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={t.github} target="_blank" rel="noopener">GitHub</a><a href={`${base}/${t.cv.file}`} download={t.cv.name} data-cv>CV</a></span>
+      <span class="flinks">{Object.keys(infoLabels[t.lang]).map((k) => <a href={infoHref(base, t.lang, k)}>{infoLabels[t.lang][k]}</a>)}<a href={t.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={t.github} target="_blank" rel="noopener">GitHub</a><a href={`${base}/${t.cv.file}`} download={t.cv.name} data-cv>CV</a></span>
     </div>
   </footer>
 

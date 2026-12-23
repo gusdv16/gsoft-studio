@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { infoPages, infoHref, infoLabels } from '../i18n/info.js';
+
+const { t, page } = Astro.props;
+const lang = t.lang;
+const isEn = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const CANON = 'https://gustavobentancor.com';
+const data = infoPages(t)[page];
+const canonical = `${CANON}${infoHref('', lang, page)}`;
+const alt = `${CANON}${infoHref('', isEn ? 'es' : 'en', page)}`;
+const title = `${data.h1} | ${t.brand}`;
+const home = `${base}${isEn ? '/en/' : '/'}`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': page === 'about' ? 'AboutPage' : page === 'contact' ? 'ContactPage' : 'WebPage',
+  name: data.h1,
+  url: canonical,
+  about: { '@id': `${CANON}/#org` },
+};
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={data.description}>
+  <meta name="theme-color" content="#07080d">
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="es" href={isEn ? alt : canonical}>
+  <link rel="alternate" hreflang="en" href={isEn ? canonical : alt}>
+  <meta name="robots" content="index,follow">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`}>
+  <style is:inline set:html={`@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("${base}/fonts/inter-latin-wght-normal.woff2") format("woff2")}`}></style>
+</head>
+<body>
+  <main id="main" style="max-width:760px;margin:0 auto;padding:60px 24px">
+    <p><a href={home}>← {t.brand}</a></p>
+    <h1 style="margin-top:24px">{data.h1}</h1>
+    {data.sections.map((s) => (
+      <section style="padding:0;margin-top:36px">
+        <h2 style="font-size:1.35rem">{s.h}</h2>
+        <div class="prose">{s.p.map((x) => <p>{x}</p>)}</div>
+      </section>
+    ))}
+    {page === 'contact' && (
+      <div style="margin-top:32px">
+        <p><a class="btn btn-p" href={`${home}#contacto`}>{t.hero.primary}</a></p>
+        <p class="mail" style="margin-top:14px">{t.contact.form.or} <button type="button" class="mailbtn" data-mail data-u={t.emailEnc} data-copied={t.contact.copiedEmail} data-open-label={t.contact.openMail} aria-label={t.contact.mailAria}><svg aria-hidden="true"><use href={`${base}/icons.svg#mail`} /></svg><span data-l>{t.contact.copyEmail}</span></button> · <a href={t.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      </div>
+    )}
+    <p style="margin-top:48px;display:flex;flex-wrap:wrap;gap:16px">
+      {Object.keys(infoLabels[lang]).filter((k) => k !== page).map((k) => <a href={infoHref(base, lang, k)}>{infoLabels[lang][k]}</a>)}
+    </p>
+  </main>
+  <script>
+    import '../scripts/mail.js';
+  </script>
+</body>
+</html>

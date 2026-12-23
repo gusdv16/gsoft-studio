@@ -7,6 +7,9 @@
 - [Inicio (español)](https://gustavobentancor.com/): servicios, proceso de trabajo, proyectos, experiencia y contacto.
 - [Home (English)](https://gustavobentancor.com/en/): the same content in English.
 - [Evaluación de proyecto](https://gustavobentancor.com/evaluacion/): 10 preguntas para saber qué tipo de sitio necesita un negocio (estático, con contenido editable o con panel).
+- [Sobre mí](https://gustavobentancor.com/sobre-mi/): trayectoria.
+- [Contacto](https://gustavobentancor.com/contacto-web/): formulario, email y LinkedIn.
+- [Privacidad](https://gustavobentancor.com/privacidad/) y [Términos](https://gustavobentancor.com/terminos/)
 - [Sitemap](https://gustavobentancor.com/sitemap.xml)
 
 ## Servicios

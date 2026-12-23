@@ -1,0 +1,12 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import t from '../../i18n/en.js';
+import { infoSlugs } from '../../i18n/info.js';
+
+export function getStaticPaths() {
+  return Object.entries(infoSlugs.en).map(([page, slug]) => ({ params: { info: slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+<InfoPage t={t} page={page} />
