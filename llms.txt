@@ -11,6 +11,7 @@
 - [Contacto](https://gustavobentancor.com/contacto-web/): formulario, email y LinkedIn.
 - [Privacidad](https://gustavobentancor.com/privacidad/) y [Términos](https://gustavobentancor.com/terminos/)
 - [Sitemap](https://gustavobentancor.com/sitemap.xml)
+- [Servidor MCP](https://gustavobentancor.com/.well-known/mcp/server-card.json): información de servicios y contacto para agentes.
 
 ## Servicios
 

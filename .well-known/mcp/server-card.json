@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "gustavobentancor",
+  "title": "Gustavo Bentancor",
+  "description": "Read-only information about Gustavo Bentancor, freelance web developer in Montevideo: services and contact details.",
+  "serverInfo": {
+    "name": "gustavobentancor",
+    "title": "Gustavo Bentancor",
+    "version": "1.0.0"
+  },
+  "endpoint": "https://gustavobentancor.com/mcp.php",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp.php"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": false
+  }
+}
