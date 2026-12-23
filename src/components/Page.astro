@@ -60,9 +60,10 @@ const ld = {
       image: `${CANON}/og.png`,
       logo: `${CANON}/og.png`,
       email: atob(t.emailEnc),
+      telephone: '+59896706297',
       address: { '@type': 'PostalAddress', addressLocality: 'Montevideo', addressCountry: 'UY' },
       areaServed: { '@type': 'Country', name: 'Uruguay' },
-      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: atob(t.emailEnc), url: `${CANON}${infoHref('', t.lang, 'contact')}`, availableLanguage: ['es', 'en'] },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+59896706297', email: atob(t.emailEnc), url: `${CANON}${infoHref('', t.lang, 'contact')}`, availableLanguage: ['es', 'en'] },
       founder: { '@id': `${CANON}/#person` },
       sameAs: [t.github, t.linkedin],
       hasOfferCatalog: {
