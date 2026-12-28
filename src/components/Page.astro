@@ -299,7 +299,7 @@ const icons = {
       </div>
     </section>
 
-    <section id="habilidades" class="alt cv" style="--m:980px;--d:820px">
+    <section id="habilidades" class="alt cv" style="--m:2340px;--d:1320px">
       <div class="wrap">
         <p class="kick" data-r>{t.skills.kicker}</p>
         <h2 data-r>{t.skills.title}</h2>
@@ -420,7 +420,7 @@ const icons = {
       </div>
     </section>
 
-    <section id="experiencia" class="cv" style="--m:760px;--d:560px">
+    <section id="experiencia" class="cv" style="--m:1950px;--d:1250px">
       <div class="wrap">
         <p class="kick" data-r>{t.experience.kicker}</p>
         <h2 data-r>{t.experience.title}</h2>
@@ -433,6 +433,7 @@ const icons = {
                   <h4>{x.role}{x.current && <span class="cur">{t.experience.now}</span>}</h4>
                   <p class="org">{x.org} · {x.kind}</p>
                   <p class="when">{x.date}{x.place && ' · ' + x.place}</p>
+                  {x.points && <ul class="xpts">{x.points.map((p) => <li>{p}</li>)}</ul>}
                 </li>
               ))}
             </ol>

@@ -48,11 +48,11 @@ export default {
     title: 'Lo que mejor sé hacer',
     lead: 'Mi fuerte es el front-end. El resto lo uso para que lo que construyo funcione de punta a punta.',
     mainTitle: 'Front-end · mi especialidad',
-    main: [['HTML5', 'siHtml5', '#e34f26'], ['CSS3', 'siCss', '#3d9cf0'], ['JavaScript', 'siJavascript', '#f7df1e'], ['Astro', 'siAstro', '#ff5d01'], ['GSAP', 'siGreensock', '#88ce02'], ['Diseño responsive', 'phone'], ['Accesibilidad', 'access'], ['Core Web Vitals', 'gauge'], ['Lighthouse', 'siLighthouse', '#f44b21'], ['SEO técnico', 'siGooglesearchconsole', '#4285f4']],
+    main: [['HTML5', 'siHtml5', '#e34f26'], ['CSS3', 'siCss', '#3d9cf0'], ['JavaScript', 'siJavascript', '#f7df1e'], ['React', 'siReact', '#61dafb'], ['React Native', 'siReact', '#61dafb'], ['Angular', 'siAngular', '#f0506e'], ['Ionic', 'siIonic', '#4e8ef7'], ['SASS', 'siSass', '#cc6699'], ['Astro', 'siAstro', '#ff5d01'], ['GSAP', 'siGreensock', '#88ce02'], ['Diseño responsive', 'phone'], ['Accesibilidad', 'access'], ['Core Web Vitals', 'gauge'], ['Lighthouse', 'siLighthouse', '#f44b21'], ['SEO técnico', 'siGooglesearchconsole', '#4285f4']],
     backTitle: 'Back-end',
     back: [['PHP', 'siPhp', '#8892bf'], ['MySQL', 'siMysql', '#4f9fd0'], ['WordPress', 'siWordpress', '#3d9cf0'], ['APIs REST', 'plug'], ['Git y GitHub', 'siGithub']],
     moreTitle: 'Y también',
-    more: [['Extensiones Chrome (MV3)', 'siGooglechrome'], ['PWA', 'siPwa'], ['Android con Capacitor', 'siAndroid'], ['Firebase', 'siFirebase'], ['Chart.js', 'siChartdotjs'], ['PDF.js', 'siMozilla'], ['Google Apps Script', 'siGoogleappsscript'], ['GitHub Actions', 'siGithubactions'], ['Hosting y despliegue', 'server']],
+    more: [['Extensiones Chrome (MV3)', 'siGooglechrome'], ['PWA', 'siPwa'], ['Android con Capacitor', 'siAndroid'], ['Firebase', 'siFirebase'], ['Chart.js', 'siChartdotjs'], ['PDF.js', 'siMozilla'], ['Google Apps Script', 'siGoogleappsscript'], ['GitHub Actions', 'siGithubactions'], ['GitHub Copilot', 'siGithubcopilot'], ['Claude Code', 'siClaude'], ['Hosting y despliegue', 'server']],
   },
   short: {
     'urugol': 'Portal de noticias del fútbol uruguayo, creado desde cero en WordPress.',
@@ -421,10 +421,10 @@ export default {
     eduTitle: 'Formación',
     now: 'Actualidad',
     items: [
-      { role: 'Desarrollo web', org: 'Autónomo', kind: 'Freelance', date: 'ene. 2014 – actualidad', current: true },
-      { role: 'Web Developer', org: 'Infragistics Uruguay', kind: 'Jornada completa', date: 'abr. 2022 – jul. 2026', place: 'Montevideo, Uruguay · Híbrido' },
-      { role: 'Desarrollador web', org: 'NICESTREAM', kind: 'Jornada parcial', date: 'feb. 2021 – ene. 2023', place: 'Montevideo, Uruguay' },
-      { role: 'Diseñador de sitios web', org: 'i2es - ideas to e-solutions', kind: 'Implementador de páginas web', date: 'mar. 2014 – sept. 2019' },
+      { role: 'Desarrollo web', org: 'Autónomo', kind: 'Freelance', date: 'ene. 2014 – actualidad', current: true, points: ["Relevamiento de requerimientos y diseño de la mejor solución para cada cliente.","Creación y soporte de proyectos web y mantenimiento de sitios WordPress.","Frontend de apps para iOS y Android con React Native."] },
+      { role: 'Web Developer', org: 'Infragistics Uruguay', kind: 'Jornada completa', date: 'abr. 2022 – jul. 2026', place: 'Montevideo, Uruguay · Híbrido', points: ["Mantenimiento, optimización y migración de WordPress y otros CMS a Astro, con GitHub Copilot y Claude Code.","Analítica web, Google Tag Manager y tests A/B.","Mejoras de rendimiento con PageSpeed Insights."] },
+      { role: 'Desarrollador web', org: 'NICESTREAM', kind: 'Jornada parcial', date: 'feb. 2021 – ene. 2023', place: 'Montevideo, Uruguay', points: ["Creación y mantenimiento de sitios WordPress a medida.","Optimización de rendimiento en proyectos en curso."] },
+      { role: 'Diseñador de sitios web', org: 'i2es - ideas to e-solutions', kind: 'Implementador de páginas web', date: 'mar. 2014 – sept. 2019', points: ["Mantenimiento de sitios, diagnóstico SEO e implementación de e-commerce, ERP y CMS.","Pruebas, QA y validación de servicios web vía API.","Frontend de apps móviles con Ionic, Angular y React Native."] },
     ],
     education: [
       { title: 'Analista Programador', org: 'Universidad ORT Uruguay', date: 'En etapa final' },

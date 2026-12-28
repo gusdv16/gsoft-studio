@@ -48,11 +48,11 @@ export default {
     title: 'What I do best',
     lead: 'Front-end is my strength. The rest I use so that what I build works end to end.',
     mainTitle: 'Front-end · my specialty',
-    main: [['HTML5', 'siHtml5', '#e34f26'], ['CSS3', 'siCss', '#3d9cf0'], ['JavaScript', 'siJavascript', '#f7df1e'], ['Astro', 'siAstro', '#ff5d01'], ['GSAP', 'siGreensock', '#88ce02'], ['Responsive design', 'phone'], ['Accessibility', 'access'], ['Core Web Vitals', 'gauge'], ['Lighthouse', 'siLighthouse', '#f44b21'], ['Technical SEO', 'siGooglesearchconsole', '#4285f4']],
+    main: [['HTML5', 'siHtml5', '#e34f26'], ['CSS3', 'siCss', '#3d9cf0'], ['JavaScript', 'siJavascript', '#f7df1e'], ['React', 'siReact', '#61dafb'], ['React Native', 'siReact', '#61dafb'], ['Angular', 'siAngular', '#f0506e'], ['Ionic', 'siIonic', '#4e8ef7'], ['SASS', 'siSass', '#cc6699'], ['Astro', 'siAstro', '#ff5d01'], ['GSAP', 'siGreensock', '#88ce02'], ['Responsive design', 'phone'], ['Accessibility', 'access'], ['Core Web Vitals', 'gauge'], ['Lighthouse', 'siLighthouse', '#f44b21'], ['Technical SEO', 'siGooglesearchconsole', '#4285f4']],
     backTitle: 'Back-end',
     back: [['PHP', 'siPhp', '#8892bf'], ['MySQL', 'siMysql', '#4f9fd0'], ['WordPress', 'siWordpress', '#3d9cf0'], ['REST APIs', 'plug'], ['Git and GitHub', 'siGithub']],
     moreTitle: 'And also',
-    more: [['Chrome extensions (MV3)', 'siGooglechrome'], ['PWA', 'siPwa'], ['Android with Capacitor', 'siAndroid'], ['Firebase', 'siFirebase'], ['Chart.js', 'siChartdotjs'], ['PDF.js', 'siMozilla'], ['Google Apps Script', 'siGoogleappsscript'], ['GitHub Actions', 'siGithubactions'], ['Hosting and deployment', 'server']],
+    more: [['Chrome extensions (MV3)', 'siGooglechrome'], ['PWA', 'siPwa'], ['Android with Capacitor', 'siAndroid'], ['Firebase', 'siFirebase'], ['Chart.js', 'siChartdotjs'], ['PDF.js', 'siMozilla'], ['Google Apps Script', 'siGoogleappsscript'], ['GitHub Actions', 'siGithubactions'], ['GitHub Copilot', 'siGithubcopilot'], ['Claude Code', 'siClaude'], ['Hosting and deployment', 'server']],
   },
   short: {
     'urugol': 'Uruguayan football news portal, built from scratch on WordPress.',
@@ -421,10 +421,10 @@ export default {
     eduTitle: 'Education',
     now: 'Current',
     items: [
-      { role: 'Web development', org: 'Self-employed', kind: 'Freelance', date: 'Jan 2014 – present', current: true },
-      { role: 'Web Developer', org: 'Infragistics Uruguay', kind: 'Full-time', date: 'Apr 2022 – Jul 2026', place: 'Montevideo, Uruguay · Hybrid' },
-      { role: 'Web developer', org: 'NICESTREAM', kind: 'Part-time', date: 'Feb 2021 – Jan 2023', place: 'Montevideo, Uruguay' },
-      { role: 'Website designer', org: 'i2es - ideas to e-solutions', kind: 'Web page implementer', date: 'Mar 2014 – Sep 2019' },
+      { role: 'Web development', org: 'Self-employed', kind: 'Freelance', date: 'Jan 2014 – present', current: true, points: ["Gathering requirements and designing the best solution for each client.","Building and supporting web projects and maintaining WordPress sites.","Frontend for iOS and Android apps with React Native."] },
+      { role: 'Web Developer', org: 'Infragistics Uruguay', kind: 'Full-time', date: 'Apr 2022 – Jul 2026', place: 'Montevideo, Uruguay · Hybrid', points: ["Maintenance, optimization and migration of WordPress and other CMS sites to Astro, with GitHub Copilot and Claude Code.","Web analytics, Google Tag Manager and A/B testing.","Performance improvements with PageSpeed Insights."] },
+      { role: 'Web developer', org: 'NICESTREAM', kind: 'Part-time', date: 'Feb 2021 – Jan 2023', place: 'Montevideo, Uruguay', points: ["Building and maintaining custom WordPress sites.","Performance optimization on ongoing projects."] },
+      { role: 'Website designer', org: 'i2es - ideas to e-solutions', kind: 'Web page implementer', date: 'Mar 2014 – Sep 2019', points: ["Website maintenance, SEO diagnostics and e-commerce, ERP and CMS implementation.","Testing, QA and API web service validation.","Mobile app frontend with Ionic, Angular and React Native."] },
     ],
     education: [
       { title: 'Programmer Analyst', org: 'Universidad ORT Uruguay', date: 'Final stage' },
